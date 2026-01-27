@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 对话记录 - Instagram Wall 项目</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .conversation-item {
+            margin-bottom: 40px;
+            border-left: 4px solid #667eea;
+            padding-left: 20px;
+        }
+
+        .conversation-item h2 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .conversation-item p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .image-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .image-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-caption {
+            padding: 15px;
+            background: #f8f9fa;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .timestamp {
+            color: #999;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI 对话记录</h1>
+            <p class="subtitle">Instagram Wall 项目开发过程</p>
+        </header>
+
+        <div class="content">
+            <div class="conversation-item">
+                <h2>项目概述</h2>
+                <p>本项目是一个基于 Ruby on Rails 的实时 Instagram 照片墙应用，通过 Instagram Graph API 获取用户发布的带特定标签的照片，并实时显示在网页上。</p>
+                <p class="timestamp">创建时间: 2026-01-27</p>
+            </div>
+
+            <div class="conversation-item">
+                <h2>对话截图记录</h2>
+                <p>以下是开发过程中的关键对话截图，记录了从项目初始化到功能完善的全过程。</p>
+
+                <div class="image-gallery">
+                    <div class="image-item">
+                        <img src="picture/开始计划.png" alt="开始计划">
+                        <div class="image-caption">1️⃣ 开始计划 - 项目启动与需求分析</div>
+                    </div>
+
+                    <div class="image-item">
+                        <img src="picture/在GitHub上下载Ruby框架.png" alt="下载框架">
+                        <div class="image-caption">2️⃣ 在GitHub上下载Ruby框架 - 技术栈选型</div>
+                    </div>
+
+                    <div class="image-item">
+                        <img src="picture/构建核心框架.png" alt="构建核心框架">
+                        <div class="image-caption">3️⃣ 构建核心框架 - 搭建Rails应用骨架</div>
+                    </div>
+
+                    <div class="image-item">
+                        <img src="picture/创建用户界面.png" alt="创建用户界面">
+                        <div class="image-caption">4️⃣ 创建用户界面 - 设计瀑布流布局</div>
+                    </div>
+
+                    <div class="image-item">
+                        <img src="picture/用户界面.png" alt="用户界面完成">
+                        <div class="image-caption">5️⃣ 用户界面完成 - 响应式设计实现</div>
+                    </div>
+
+                    <div class="image-item">
+                        <img src="picture/接入ins API.png" alt="接入Instagram API">
+                        <div class="image-caption">6️⃣ 接入Instagram API - OAuth认证与权限配置</div>
+                    </div>
+
+                    <div class="image-item">
+                        <img src="picture/实时刷新.png" alt="实时刷新功能">
+                        <div class="image-caption">7️⃣ 实时刷新功能 - Turbo Streams集成</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="conversation-item">
+                <h2>主要功能实现</h2>
+                <p>✅ Instagram API 集成（开发模式）</p>
+                <p>✅ 实时数据抓取（每 5 秒轮询）</p>
+                <p>✅ Turbo Streams 实时推送</p>
+                <p>✅ Docker 容器化部署</p>
+                <p>✅ 用户头像和用户名显示</p>
+                <p>✅ 响应式瀑布流布局</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>💜 由 Antigravity AI 协助开发</p>
+            <p class="timestamp">最后更新: 2026-01-27 18:20</p>
+        </footer>
+    </div>
+</body>
+
+</html>
