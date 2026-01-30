@@ -7,4 +7,5 @@ Rails.application.routes.draw do
 
   root "topics#index"
   resources :topics, only: [:index, :create, :show]
+  post "webhooks/instagram", to: "webhooks#instagram"
 end

@@ -1,4 +1,4 @@
-source "https://rubygems.org"
+source "https://mirrors.cloud.tencent.com/rubygems/"
 
 gem "rails", "~> 7.2.0"
 gem "propshaft"
@@ -11,6 +11,7 @@ gem "tailwindcss-rails"
 gem "jbuilder"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "bootsnap", require: false
+gem "redis"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -20,5 +21,3 @@ end
 group :development do
   gem "web-console"
 end
-
-
